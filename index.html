@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Dada Loves You 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;height:100vh;overflow:hidden;
+ background:linear-gradient(135deg,#ffe5f0,#ffb4d4,#fff0f6);
+ font-family:Georgia,serif;color:#e84d91;
+}
+#app{
+ height:100vh;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ position:relative;
+}
+h1{
+ position:absolute;top:6%;width:100%;
+ text-align:center;font-size:clamp(25px,7vw,42px);
+ text-shadow:2px 2px white,0 0 15px #ff5da5;
+ opacity:0;transition:1.5s;z-index:10;
+}
+h1.show{opacity:1}
+.sub{
+ position:absolute;top:18%;
+ letter-spacing:3px;font-size:12px;
+}
+.gift{
+ position:relative;width:150px;height:120px;
+ cursor:pointer;z-index:5;transition:1s;
+}
+.box{
+ position:absolute;bottom:0;width:150px;height:90px;
+ background:linear-gradient(120deg,#ff3185,#ff8fbd);
+ border-radius:8px;
+ box-shadow:0 10px 25px #d34a8b66;
+}
+.ribbon{
+ position:absolute;left:62px;bottom:0;
+ width:26px;height:90px;background:#ffe5a6;
+}
+.ribbon:after{
+ content:"";position:absolute;top:0;left:-62px;
+ width:150px;height:16px;background:#ffe5a6;
+}
+.lid{
+ position:absolute;top:20px;left:-8px;
+ width:166px;height:25px;background:#ff3185;
+ border-radius:6px;z-index:3;transition:1s;
+}
+.bow{
+ position:absolute;top:-18px;left:58px;
+ font-size:38px;z-index:4;transition:1s;
+}
+.gift.open .lid{transform:translateY(-100px) rotate(-15deg)}
+.gift.open .bow{transform:translateY(-100px) rotate(30deg)}
+#hint{margin-top:25px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+#photo{
+ position:absolute;
+ top:30%;
+ width:min(78vw,340px);
+ height:min(48vh,350px);
+ object-fit:contain;
+ opacity:0;transform:scale(.3);
+ transition:1.5s;z-index:4;
+ filter:drop-shadow(0 8px 15px #dc579566);
+}
+#photo.show{opacity:1;transform:scale(1)}
+#message{
+ position:absolute;bottom:9%;
+ text-align:center;font-size:19px;
+ line-height:1.8;opacity:0;transition:2s;z-index:5;
+}
+#message.show{opacity:1}
+.balloon{
+ position:absolute;bottom:-130px;font-size:55px;
+ animation:rise 6s linear forwards;
+}
+@keyframes rise{
+ 0%{transform:translateY(0) rotate(-10deg);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-120vh) rotate(15deg);opacity:0}
+}
+.heart{
+ position:absolute;bottom:-30px;
+ animation:float 6s linear forwards;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<h1 id="title">YOUR DADA LOVES YOU 💗</h1>
+<div class="sub">A SPECIAL GIFT FOR YOU ♡</div>
+
+<div class="gift" id="gift" onclick="openGift()">
+ <div class="lid"></div>
+ <div class="bow">🎀</div>
+ <div class="box"></div>
+ <div class="ribbon"></div>
+</div>
+
+<div id="hint">OPEN YOUR GIFT 💌</div>
+
+<img id="photo"
+ src="hello-kitty-daniel.png"
+ alt="Hello Kitty and Dear Daniel hugging">
+
+<div id="message">
+ You're my favorite person 💕<br>
+ I love you endlessly!<br>
+ Forever yours, Dada 🎀
+</div>
+
+</div>
+
+<script>
+let opened=false;
+
+function openGift(){
+ if(opened)return;
+ opened=true;
+
+ document.getElementById("gift").classList.add("open");
+ document.getElementById("hint").style.display="none";
+
+ setTimeout(()=>{
+  document.getElementById("title").classList.add("show");
+  document.getElementById("photo").classList.add("show");
+  document.getElementById("message").classList.add("show");
+ },700);
+
+ const emojis=["🎀","💗","💝","💕","🎈","💖","💘"];
+
+ for(let i=0;i<35;i++){
+  setTimeout(()=>{
+   let b=document.createElement("div");
+   b.className="balloon";
+   b.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+   b.style.left=Math.random()*90+"%";
+   b.style.animationDuration=(4+Math.random()*4)+"s";
+   document.body.appendChild(b);
+   setTimeout(()=>b.remove(),8500);
+  },i*140);
+ }
+
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["💗","💕","💖","💘","♡"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ },300);
+}
+</script>
+</body>
+</html>
